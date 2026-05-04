@@ -1,0 +1,149 @@
+---
+---
+<header class="hero" id="top" data-screen-label="01 Hero">
+  <div class="hero-inner">
+    <h1 class="hero-title" id="heroTitle">
+      <span class="line">
+        <span class="word">Tell</span> <span class="word">us</span> <span class="word">your</span> <span class="word">problem.</span>
+      </span>
+      <span class="line">
+        <span class="word accent">We</span> <span class="word accent">build</span> <span class="word">the</span> <span class="word">solution.</span>
+      </span>
+    </h1>
+    <p class="hero-sub">
+      Software house for founders who have ideas, not engineering teams.
+      We design, build, and ship—Web2, Web3, or AI.
+    </p>
+    <div class="hero-cta">
+      <a href="#contact" class="btn btn-primary btn-lg btn-magnetic" data-cursor="hover">
+        Start a project <span class="btn-arrow" aria-hidden="true">→</span>
+      </a>
+      <a href="#services" class="btn btn-ghost btn-lg btn-magnetic" data-cursor="hover">
+        See our work
+      </a>
+    </div>
+  </div>
+
+  <div class="hero-stage" id="heroStage" data-cursor="hover" aria-hidden="true">
+    <div class="chromatic-glow"></div>
+    <div class="cubes-3d" id="cubes3d">
+      <div class="cube3d tl"></div>
+      <div class="cube3d tr"></div>
+      <div class="cube3d bl"></div>
+      <div class="cube3d br"></div>
+    </div>
+  </div>
+</header>
+
+<style>
+.hero {
+  position: relative;
+  min-height: 100vh;
+  padding: 140px 32px 80px;
+  display: grid;
+  grid-template-columns: 1.05fr 0.95fr;
+  align-items: center;
+  gap: 64px;
+  max-width: var(--container-wide);
+  margin: 0 auto;
+  z-index: 3;
+}
+.hero-title {
+  font-family: var(--font-display);
+  font-weight: 900;
+  font-size: clamp(48px, 8vw, 104px);
+  letter-spacing: -0.04em;
+  line-height: 0.95;
+  margin: 0 0 32px;
+  color: #fff;
+}
+.hero-title .line { display: block; overflow: hidden; }
+.hero-title .word { display: inline-block; }
+.hero-title .word:not(:last-child) { margin-right: 0.25em; }
+.hero-title .accent { color: var(--cobalt-bright); }
+.hero-sub {
+  font-family: var(--font-body);
+  font-size: 19px;
+  line-height: 1.55;
+  color: var(--fg-secondary);
+  max-width: 540px;
+  margin: 0 0 40px;
+}
+.hero-cta { display: flex; gap: 14px; flex-wrap: wrap; }
+
+/* 3D stage */
+.hero-stage {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  height: 540px;
+  perspective: 1400px;
+}
+.chromatic-glow {
+  position: absolute;
+  width: 540px; height: 540px;
+  border-radius: 50%;
+  filter: blur(90px);
+  opacity: 0.65;
+  background:
+    radial-gradient(circle at 28% 30%, #0052CC 0%, transparent 50%),
+    radial-gradient(circle at 72% 50%, #8B5CF6 0%, transparent 50%),
+    radial-gradient(circle at 50% 75%, #06B6D4 0%, transparent 55%);
+  animation: chromaRot 20s linear infinite;
+  pointer-events: none;
+}
+@keyframes chromaRot {
+  to { transform: rotate(360deg); }
+}
+.cubes-3d {
+  position: relative;
+  width: 380px; height: 380px;
+  transform-style: preserve-3d;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  grid-template-rows: 1fr 1fr;
+  gap: 14px;
+  will-change: transform;
+  transition: transform 0.2s var(--ease-out-expo);
+}
+.cube3d {
+  border-radius: 22px;
+  position: relative;
+  overflow: hidden;
+  box-shadow: var(--shadow-xl);
+  transform-style: preserve-3d;
+  transition: box-shadow 0.4s var(--ease-out-expo);
+  will-change: transform;
+}
+.cube3d::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background-image: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='160' height='160'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='2' stitchTiles='stitch'/><feColorMatrix values='0 0 0 0 1  0 0 0 0 1  0 0 0 0 1  0 0 0 0.4 0'/></filter><rect width='100%25' height='100%25' filter='url(%23n)'/></svg>");
+  opacity: 0.18;
+  mix-blend-mode: overlay;
+}
+.cube3d::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: 22px;
+  box-shadow: inset 0 1px 0 rgba(255,255,255,0.18), inset 0 -2px 0 rgba(0,0,0,0.3);
+  pointer-events: none;
+}
+.cube3d.tl { background: linear-gradient(135deg, #3D7BFF 0%, #0052CC 100%); box-shadow: 0 0 80px rgba(41,102,255,0.55), 0 24px 60px rgba(0,0,0,0.5); }
+.cube3d.tr { background: linear-gradient(135deg, #122553 0%, #0A1F4D 100%); }
+.cube3d.bl { background: linear-gradient(135deg, #00499C 0%, #003580 100%); }
+.cube3d.br { background: linear-gradient(135deg, #2A3445 0%, #1B2331 100%); }
+
+@media (max-width: 1023px) {
+  .hero { grid-template-columns: 1fr; padding-top: 110px; gap: 48px; }
+  .hero-stage { height: 380px; }
+  .cubes-3d { width: 280px; height: 280px; }
+  .chromatic-glow { width: 380px; height: 380px; }
+}
+@media (max-width: 640px) {
+  .hero { padding: 100px 20px 60px; }
+}
+</style>
