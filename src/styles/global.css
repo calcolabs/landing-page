@@ -1,0 +1,307 @@
+/* ============================================
+   Calcolabs Design System — Global Styles
+   ============================================ */
+
+/* Self-hosted fonts (woff2 files in /public/fonts/) */
+/* CDN fallback for development — replace with @font-face when fonts are downloaded */
+@import url('https://api.fontshare.com/v2/css?f[]=cabinet-grotesk@700,800,900&f[]=switzer@400,500,600,700&display=swap');
+@import url('https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500&display=swap');
+
+/* Tailwind directives */
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* ============================================
+   DESIGN TOKENS — CSS VARIABLES
+   ============================================ */
+:root {
+  /* ---------- COLOR — PRIMARY (Cobalt) ---------- */
+  --cobalt:           #0052CC;
+  --cobalt-deep:      #003580;
+  --cobalt-bright:    #2966FF;
+
+  /* ---------- COLOR — SURFACES ---------- */
+  --bg-ink:           #0D1117;
+  --bg-card:          #141B2D;
+  --bg-elevated:      #1B2331;
+  --bg-overlay:       rgba(13, 17, 23, 0.85);
+
+  /* ---------- COLOR — BORDERS ---------- */
+  --border-subtle:    rgba(255, 255, 255, 0.08);
+  --border-default:   rgba(255, 255, 255, 0.12);
+  --border-strong:    rgba(255, 255, 255, 0.20);
+
+  /* ---------- COLOR — TEXT ---------- */
+  --fg-primary:       #FFFFFF;
+  --fg-secondary:     #94A3B8;
+  --fg-muted:         #64748B;
+  --fg-accent:        #0052CC;
+  --fg-disabled:      #475569;
+
+  /* ---------- COLOR — CATEGORY ---------- */
+  --cat-ai:           #0052CC;
+  --cat-web3:         #8B5CF6;
+  --cat-web2:         #10B981;
+  --cat-ai-bg:        rgba(0, 82, 204, 0.15);
+  --cat-web3-bg:      rgba(139, 92, 246, 0.15);
+  --cat-web2-bg:      rgba(16, 185, 129, 0.15);
+
+  /* ---------- COLOR — LOGO ---------- */
+  --logo-tl:          #0052CC;
+  --logo-tr:          #0A1F4D;
+  --logo-bl:          #003580;
+  --logo-br:          #1B2331;
+
+  /* ---------- COLOR — SEMANTIC ---------- */
+  --success:          #10B981;
+  --warning:          #F59E0B;
+  --error:            #EF4444;
+  --info:             #0052CC;
+
+  /* ---------- TYPE — FAMILIES ---------- */
+  --font-display:     'Cabinet Grotesk', system-ui, sans-serif;
+  --font-body:        'Switzer', system-ui, sans-serif;
+  --font-mono:        'JetBrains Mono', ui-monospace, monospace;
+
+  /* ---------- TYPE — WEIGHTS ---------- */
+  --weight-regular:   400;
+  --weight-medium:    500;
+  --weight-semibold:  600;
+  --weight-bold:      700;
+  --weight-extrabold: 800;
+  --weight-black:     900;
+
+  /* ---------- SPACING (4px base) ---------- */
+  --space-1:   4px;
+  --space-2:   8px;
+  --space-3:   12px;
+  --space-4:   16px;
+  --space-6:   24px;
+  --space-8:   32px;
+  --space-12:  48px;
+  --space-16:  64px;
+  --space-24:  96px;
+  --space-32:  128px;
+  --space-40:  160px;
+  --space-48:  192px;
+
+  /* ---------- CONTAINERS ---------- */
+  --container-narrow:   720px;
+  --container-default:  1200px;
+  --container-wide:     1440px;
+
+  /* ---------- RADII ---------- */
+  --radius-tiny:    4px;
+  --radius-sm:      6px;
+  --radius-md:      12px;
+  --radius-lg:      20px;
+  --radius-xl:      32px;
+  --radius-full:    9999px;
+
+  /* ---------- SHADOWS ---------- */
+  --shadow-sm:  0 1px 2px rgba(0,0,0,0.3);
+  --shadow-md:  0 4px 12px rgba(0,0,0,0.4);
+  --shadow-lg:  0 12px 32px rgba(0,0,0,0.5);
+  --shadow-xl:  0 24px 64px rgba(0,0,0,0.6);
+
+  /* ---------- COBALT GLOWS ---------- */
+  --glow-soft:    0 0 24px rgba(0, 82, 204, 0.30);
+  --glow-medium:  0 0 48px rgba(0, 82, 204, 0.40);
+  --glow-hero:    0 0 120px rgba(0, 82, 204, 0.50);
+
+  /* ---------- MOTION ---------- */
+  --ease-out-expo: cubic-bezier(0.16, 1, 0.3, 1);
+  --duration-fast: 0.2s;
+  --duration-base: 0.3s;
+  --duration-slow: 0.6s;
+}
+
+/* ============================================
+   BASE RESET
+   ============================================ */
+
+*, *::before, *::after { box-sizing: border-box; }
+html, body { margin: 0; padding: 0; }
+html { scroll-behavior: auto; }
+body {
+  background: var(--bg-ink);
+  color: var(--fg-primary);
+  font-family: var(--font-body);
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  overflow-x: hidden;
+}
+button { font-family: inherit; cursor: pointer; border: none; background: none; color: inherit; }
+a { color: inherit; text-decoration: none; }
+img { display: block; max-width: 100%; }
+
+/* ============================================
+   REVEAL HELPERS
+   ============================================ */
+
+.reveal {
+  opacity: 1;
+  transform: none;
+  transition: opacity 0.8s var(--ease-out-expo), transform 0.8s var(--ease-out-expo);
+}
+.reveal.is-pending { opacity: 0; transform: translateY(36px); }
+.reveal.is-in { opacity: 1; transform: none; }
+
+/* ============================================
+   SEMANTIC TYPE CLASSES
+   ============================================ */
+
+.display-xxl {
+  font-family: var(--font-display);
+  font-weight: 900;
+  font-size: clamp(56px, 9vw, 112px);
+  letter-spacing: -0.04em;
+  line-height: 0.95;
+}
+.display-xl {
+  font-family: var(--font-display);
+  font-weight: 800;
+  font-size: clamp(40px, 6vw, 80px);
+  letter-spacing: -0.03em;
+  line-height: 1.0;
+}
+.eyebrow {
+  font-family: var(--font-body);
+  font-weight: 600;
+  font-size: 12px;
+  text-transform: uppercase;
+  letter-spacing: 0.1em;
+}
+
+/* ============================================
+   GLOBAL ATMOSPHERE
+   ============================================ */
+
+.bg-grid {
+  position: fixed;
+  inset: 0;
+  z-index: 0;
+  pointer-events: none;
+  background-image:
+    linear-gradient(rgba(255,255,255,0.035) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(255,255,255,0.035) 1px, transparent 1px);
+  background-size: 80px 80px;
+  mask-image: radial-gradient(ellipse 90% 70% at 50% 30%, #000 0%, #000 60%, transparent 100%);
+  -webkit-mask-image: radial-gradient(ellipse 90% 70% at 50% 30%, #000 0%, #000 60%, transparent 100%);
+}
+.bg-noise {
+  position: fixed;
+  inset: 0;
+  z-index: 1;
+  pointer-events: none;
+  opacity: 0.04;
+  mix-blend-mode: overlay;
+  background-image: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='200' height='200'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='2' stitchTiles='stitch'/><feColorMatrix values='0 0 0 0 1  0 0 0 0 1  0 0 0 0 1  0 0 0 0.6 0'/></filter><rect width='100%25' height='100%25' filter='url(%23n)'/></svg>");
+}
+.cursor-spotlight {
+  position: fixed;
+  inset: 0;
+  z-index: 2;
+  pointer-events: none;
+  background: radial-gradient(600px circle at var(--mx,50%) var(--my,50%), rgba(0,82,204,0.10), transparent 60%);
+  transition: background 0.2s linear;
+}
+.scroll-progress {
+  position: fixed;
+  top: 0; left: 0;
+  height: 2px;
+  width: 0%;
+  background: linear-gradient(90deg, var(--cobalt), var(--cobalt-bright));
+  z-index: 9999;
+  pointer-events: none;
+  box-shadow: 0 0 10px rgba(41,102,255,0.6);
+}
+
+/* ============================================
+   SECTION BASE
+   ============================================ */
+
+.section {
+  position: relative;
+  padding: 128px 32px;
+  max-width: var(--container-wide);
+  margin: 0 auto;
+  z-index: 3;
+}
+.section-inner { max-width: var(--container-default); margin: 0 auto; }
+.section-title {
+  font-family: var(--font-display);
+  font-weight: 800;
+  font-size: clamp(36px, 5.2vw, 72px);
+  letter-spacing: -0.03em;
+  line-height: 1.02;
+  margin: 0 0 20px;
+  color: #fff;
+}
+.section-title .accent { color: var(--cobalt-bright); }
+.section-sub {
+  font-family: var(--font-body);
+  font-size: 18px;
+  line-height: 1.6;
+  color: var(--fg-secondary);
+  margin: 0 auto;
+  max-width: 600px;
+}
+
+/* ============================================
+   BRAND MARK
+   ============================================ */
+
+.brand { display: inline-flex; align-items: center; gap: 10px; }
+.brand-mark {
+  display: grid;
+  grid-template-columns: 12px 12px;
+  grid-template-rows: 12px 12px;
+  gap: 2px;
+}
+.brand-mark .c { width: 12px; height: 12px; border-radius: 3px; }
+.brand-mark .tl { background: linear-gradient(135deg, #2966FF, #0052CC); box-shadow: 0 0 8px rgba(41,102,255,0.7); }
+.brand-mark .tr { background: #0A1F4D; }
+.brand-mark .bl { background: #003580; }
+.brand-mark .br { background: #1B2331; }
+.brand-name {
+  font-family: var(--font-display);
+  font-weight: 900;
+  font-size: 22px;
+  letter-spacing: -0.03em;
+  color: #fff;
+}
+.brand-name .b { color: var(--cobalt-bright); }
+
+/* ============================================
+   BUTTONS
+   ============================================ */
+
+.btn {
+  font-family: var(--font-body);
+  font-weight: 600;
+  font-size: 14px;
+  padding: 13px 22px;
+  border-radius: 12px;
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  transition: transform 0.2s var(--ease-out-expo), filter 0.2s, box-shadow 0.3s, border-color 0.2s, background 0.2s;
+  white-space: nowrap;
+  position: relative;
+}
+.btn-lg { font-size: 15px; padding: 16px 28px; }
+.btn-primary { background: var(--cobalt); color: #fff; box-shadow: 0 0 0 0 rgba(0,82,204,0); }
+.btn-primary:hover { filter: brightness(1.1); transform: translateY(-2px); box-shadow: var(--glow-soft); }
+.btn-primary:active { transform: scale(0.98); }
+.btn-ghost { background: transparent; color: #fff; border: 1px solid var(--border-strong); }
+.btn-ghost:hover { background: rgba(255,255,255,0.04); border-color: rgba(255,255,255,0.32); }
+.btn-arrow { transition: transform 0.3s var(--ease-out-expo); }
+.btn:hover .btn-arrow { transform: translateX(4px); }
+
+/* ============================================
+   CURSOR
+   ============================================ */
+
+/* Custom cursor elements removed — using native cursor */
