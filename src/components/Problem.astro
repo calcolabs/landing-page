@@ -1,0 +1,215 @@
+---
+---
+<section class="problem" id="problem" data-screen-label="02 Problem" aria-label="Problem statement">
+  <div class="problem-pin" id="problemPin">
+    <div class="problem-bg-glow" id="problemGlow" aria-hidden="true"></div>
+
+    <div class="problem-frame" data-frame="0">
+      <div class="frame-ring" aria-hidden="true"></div>
+      <div class="problem-content">
+        <span class="problem-num" aria-hidden="true">01</span>
+        <h2 class="problem-headline">
+          <span class="hl-line">
+            <span class="w-outer"><span class="w-inner">You</span></span>
+            <span class="w-outer"><span class="w-inner">have</span></span>
+          </span>
+          <span class="hl-line">
+            <span class="w-outer"><span class="w-inner">the</span></span>
+            <span class="w-outer"><span class="w-inner accent">vision.</span></span>
+          </span>
+        </h2>
+        <div class="headline-rule" aria-hidden="true"></div>
+        <p class="problem-caption">Most great products started as someone's idea — without a technical team.</p>
+      </div>
+    </div>
+
+    <div class="problem-frame" data-frame="1">
+      <div class="frame-ring" aria-hidden="true"></div>
+      <div class="problem-content">
+        <span class="problem-num" aria-hidden="true">02</span>
+        <h2 class="problem-headline">
+          <span class="hl-line">
+            <span class="w-outer"><span class="w-inner">Most</span></span>
+            <span class="w-outer"><span class="w-inner">ideas</span></span>
+          </span>
+          <span class="hl-line">
+            <span class="w-outer"><span class="w-inner">stall</span></span>
+            <span class="w-outer"><span class="w-inner accent">here.</span></span>
+          </span>
+        </h2>
+        <div class="headline-rule" aria-hidden="true"></div>
+        <p class="problem-caption">Technical execution — the costs, timelines, and complexity — is where momentum dies.</p>
+      </div>
+    </div>
+
+    <div class="problem-frame" data-frame="2">
+      <div class="frame-ring" aria-hidden="true"></div>
+      <div class="problem-content">
+        <span class="problem-num" aria-hidden="true">03</span>
+        <h2 class="problem-headline">
+          <span class="hl-line">
+            <span class="w-outer"><span class="w-inner">We</span></span>
+            <span class="w-outer"><span class="w-inner">build</span></span>
+          </span>
+          <span class="hl-line">
+            <span class="w-outer"><span class="w-inner">your</span></span>
+            <span class="w-outer"><span class="w-inner accent">product.</span></span>
+          </span>
+        </h2>
+        <div class="headline-rule" aria-hidden="true"></div>
+        <p class="problem-caption">Web2, Web3, or AI — from first commit to production deploy.</p>
+      </div>
+    </div>
+
+    <div class="problem-progress" id="problemProgress" aria-hidden="true">
+      <div class="problem-dot is-active"></div>
+      <div class="problem-dot"></div>
+      <div class="problem-dot"></div>
+    </div>
+  </div>
+</section>
+
+<style>
+.problem {
+  position: relative;
+  background: var(--bg-ink);
+  z-index: 3;
+}
+.problem-pin {
+  position: relative;
+  height: 100vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
+}
+.problem-bg-glow {
+  position: absolute;
+  width: 700px; height: 700px;
+  border-radius: 50%;
+  filter: blur(130px);
+  opacity: 0;
+  background: radial-gradient(circle, rgba(0,82,204,0.5) 0%, transparent 65%);
+  pointer-events: none;
+  will-change: opacity;
+}
+.problem-frame {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  padding: 0 40px;
+  opacity: 0;
+  will-change: opacity;
+}
+/* Decorative ring — grows as frame enters */
+.frame-ring {
+  position: absolute;
+  width: 560px; height: 560px;
+  border-radius: 50%;
+  border: 1px solid rgba(41,102,255,0.13);
+  pointer-events: none;
+  opacity: 0;
+  will-change: transform, opacity;
+}
+.problem-content {
+  position: relative;
+  max-width: 1100px;
+  width: 100%;
+}
+/* Giant watermark number for depth */
+.problem-num {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  font-family: var(--font-display);
+  font-weight: 900;
+  font-size: clamp(200px, 32vw, 440px);
+  letter-spacing: -0.06em;
+  line-height: 1;
+  color: var(--cobalt-bright);
+  opacity: 0;
+  pointer-events: none;
+  user-select: none;
+  z-index: -1;
+}
+.problem-headline {
+  font-family: var(--font-display);
+  font-weight: 900;
+  font-size: clamp(64px, 11vw, 144px);
+  letter-spacing: -0.04em;
+  line-height: 1.0;
+  color: #fff;
+  margin: 0 0 28px;
+}
+.hl-line {
+  display: flex;
+  justify-content: center;
+  align-items: baseline;
+  gap: 0.22em;
+}
+/* No overflow:hidden — clip-path handles masking */
+.w-outer { display: inline-block; }
+.w-inner { display: inline-block; }
+.w-inner.accent { color: var(--cobalt-bright); }
+/* Cobalt accent line */
+.headline-rule {
+  width: 80px;
+  height: 2px;
+  background: var(--cobalt-bright);
+  margin: 0 auto 28px;
+  transform: scaleX(0);
+  transform-origin: left center;
+  box-shadow: 0 0 14px rgba(41,102,255,0.8);
+}
+.problem-caption {
+  font-family: var(--font-body);
+  font-size: 18px;
+  line-height: 1.65;
+  color: var(--fg-secondary);
+  margin: 0 auto;
+  max-width: 520px;
+  opacity: 0;
+}
+.problem-progress {
+  position: absolute;
+  bottom: 48px;
+  left: 50%;
+  transform: translateX(-50%);
+  display: flex;
+  gap: 12px;
+}
+.problem-dot {
+  width: 24px; height: 3px;
+  border-radius: 9999px;
+  background: rgba(255,255,255,0.15);
+  transition: background 0.4s, width 0.4s;
+}
+.problem-dot.is-active { background: var(--cobalt-bright); width: 48px; }
+
+/* Mobile: all frames visible, stacked */
+@media (max-width: 1023px) {
+  .problem-pin { height: auto; overflow: visible; }
+  .problem-frame {
+    position: relative;
+    inset: auto;
+    opacity: 1;
+    padding: 96px 24px;
+  }
+  .w-inner { clip-path: none !important; filter: none !important; transform: none !important; opacity: 1 !important; }
+  .problem-num { display: none; }
+  .frame-ring { display: none; }
+  .headline-rule { transform: scaleX(1) !important; }
+  .problem-caption { opacity: 1 !important; transform: none !important; }
+  .problem-bg-glow { display: none; }
+  .problem-progress { display: none; }
+}
+@media (max-width: 640px) {
+  .problem-frame { padding: 72px 20px; }
+  .problem-headline { font-size: clamp(48px, 10vw, 80px); }
+  .hl-line { flex-wrap: wrap; }
+}
+</style>
