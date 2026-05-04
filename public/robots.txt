@@ -1,0 +1,3 @@
+User-agent: *
+Allow: /
+Sitemap: https://calcolabs.tech/sitemap-index.xml
