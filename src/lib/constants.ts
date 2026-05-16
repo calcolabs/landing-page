@@ -8,8 +8,8 @@ export const SITE = {
 
 export const CONTACT = {
   email: 'hello@calcolabs.tech',
-  whatsapp: 'https://wa.me/PLACEHOLDER',
-  telegram: 'https://t.me/PLACEHOLDER',
+  whatsapp: 'https://wa.me/6285156620622',
+  telegram: 'https://t.me/yunepto',
 } as const;
 
 export const SOCIALS = {

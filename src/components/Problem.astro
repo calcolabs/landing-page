@@ -192,13 +192,20 @@
 
 /* Mobile: all frames visible, stacked */
 @media (max-width: 1023px) {
-  .problem-pin { height: auto; overflow: visible; }
+  .problem-pin {
+    display: block;
+    height: auto;
+    overflow: visible;
+  }
   .problem-frame {
     position: relative;
     inset: auto;
+    display: block;
+    width: 100%;
     opacity: 1;
     padding: 96px 24px;
   }
+  .problem-content { max-width: 100%; }
   .w-inner { clip-path: none !important; filter: none !important; transform: none !important; opacity: 1 !important; }
   .problem-num { display: none; }
   .frame-ring { display: none; }
@@ -209,7 +216,12 @@
 }
 @media (max-width: 640px) {
   .problem-frame { padding: 72px 20px; }
-  .problem-headline { font-size: clamp(48px, 10vw, 80px); }
+  .problem-headline { font-size: clamp(44px, 12vw, 72px); }
   .hl-line { flex-wrap: wrap; }
+  .problem-caption { font-size: 16px; }
+}
+@media (max-width: 380px) {
+  .problem-frame { padding: 60px 18px; }
+  .problem-headline { font-size: clamp(34px, 11vw, 52px); }
 }
 </style>

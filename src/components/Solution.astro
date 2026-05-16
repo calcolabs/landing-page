@@ -290,12 +290,31 @@
   .services-track {
     flex-direction: column;
     padding: 20px;
+    gap: 20px;
     height: auto;
   }
-  .service-card { flex: 0 0 auto; width: 100%; height: auto; min-height: 420px; }
-  .services-hint { display: none; }
+  .service-card {
+    flex: 0 0 auto;
+    width: 100%;
+    height: auto;
+    min-height: 0;
+    transform: none;
+    opacity: 1;
+    filter: none;
+  }
+  .services-hint,
+  .services-counter { display: none; }
+  .solution-intro { padding: 0 24px 56px; }
 }
 @media (max-width: 640px) {
   .service-card { padding: 28px; }
+  .service-title { font-size: 26px; }
+}
+@media (max-width: 480px) {
+  .solution { padding-top: 48px; }
+  .solution-intro { padding: 0 20px 44px; }
+  .services-track { padding: 16px; }
+  .service-card { padding: 24px; }
+  .service-tag { top: 20px; right: 20px; }
 }
 </style>

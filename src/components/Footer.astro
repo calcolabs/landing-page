@@ -163,6 +163,7 @@ import { SITE, CONTACT, SOCIALS } from '../lib/constants';
   width: fit-content;
 }
 .footer-col a:hover { color: #fff; }
+.footer-col a { overflow-wrap: anywhere; }
 .footer-col a .ext { opacity: 0.4; transition: opacity 0.2s, transform 0.2s; }
 .footer-col a:hover .ext { opacity: 1; transform: translate(2px, -2px); }
 .footer-base {
@@ -192,9 +193,20 @@ import { SITE, CONTACT, SOCIALS } from '../lib/constants';
 @media (max-width: 1023px) {
   .footer-main { grid-template-columns: 1fr; gap: 56px; }
 }
+@media (max-width: 768px) {
+  .footer-main { padding: 64px 24px; }
+  .footer-base { padding: 24px; }
+}
 @media (max-width: 640px) {
-  .footer-cols { grid-template-columns: 1fr 1fr; }
+  .footer-cols { grid-template-columns: 1fr 1fr; gap: 32px; }
   .kinetic-word, .kinetic-dot { font-size: 96px; }
   .footer-base { flex-direction: column; gap: 12px; align-items: flex-start; }
+}
+@media (max-width: 480px) {
+  .footer-main { padding: 56px 20px; gap: 40px; }
+  .footer-cols { grid-template-columns: 1fr; gap: 36px; }
+  .kinetic-word, .kinetic-dot { font-size: 64px; }
+  .footer-kinetic { padding: 28px 0; }
+  .footer-base { padding: 24px 20px; }
 }
 </style>
