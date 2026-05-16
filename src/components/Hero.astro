@@ -144,6 +144,17 @@
   .chromatic-glow { width: 380px; height: 380px; }
 }
 @media (max-width: 640px) {
-  .hero { padding: 100px 20px 60px; }
+  .hero { padding: 100px 20px 60px; gap: 40px; }
+  .hero-title { font-size: clamp(40px, 12vw, 64px); margin-bottom: 24px; }
+  .hero-sub { font-size: 17px; margin-bottom: 32px; }
+  .hero-stage { height: 300px; }
+  .cubes-3d { width: 220px; height: 220px; }
+  .chromatic-glow { width: 300px; height: 300px; }
+  .hero-cta { width: 100%; }
+  .hero-cta .btn { flex: 1 1 auto; justify-content: center; }
+}
+@media (max-width: 380px) {
+  .hero { padding: 92px 18px 52px; }
+  .hero-title { font-size: clamp(34px, 11vw, 48px); }
 }
 </style>

@@ -291,7 +291,17 @@
   .process-rail { position: static; }
   .process-bullets { grid-template-columns: 1fr; }
 }
+@media (max-width: 768px) {
+  .process { padding: 96px 24px; }
+}
 @media (max-width: 640px) {
-  .process { padding-left: 20px; padding-right: 20px; }
+  .process { padding: 80px 20px; }
+  .process-step { padding: 28px; min-height: 0; }
+  .process-step-head { flex-wrap: wrap; gap: 8px; }
+  .process-step-title { font-size: clamp(28px, 8vw, 40px); }
+}
+@media (max-width: 380px) {
+  .process { padding: 72px 18px; }
+  .process-step { padding: 22px; }
 }
 </style>
